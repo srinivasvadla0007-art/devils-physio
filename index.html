@@ -154,7 +154,10 @@ function show(id){document.querySelectorAll('main>section').forEach(s=>s.classLi
 function renderExercises(q){q=(q??document.getElementById('exSearch').value).toLowerCase();document.getElementById('exerciseCards').innerHTML=data.filter(x=>x.join(' ').toLowerCase().includes(q)).map(x=>'<article class="card"><span class="tag">'+x[0]+'</span><h3>'+x[1]+'</h3><p class="muted">'+x[2]+'</p><small>Use only if appropriate for your condition; stop if painful.</small></article>').join('')||'<p>No results.</p>'}
 function searchHome(){show('exercises');document.getElementById('exSearch').value=document.getElementById('homeSearch').value;renderExercises()}
 function getDemoReply(question){
-  const q=question.toLowerCase().replace(/[^a-z0-9\\s]/g,' ').replace(/\\s+/g,' ').trim();
+  const q=question.toLowerCase().replace(/[^a-z0-9\s]/g,' ').replace(/\s+/g,' ').trim();
+  if(/how (can|do) i (book|take|schedule)|book.*appointment|schedule.*appointment|make.*appointment|appointment booking|take appointment|want.*appointment/.test(q)){
+    return 'Devils Physio currently does not offer online appointment booking. To make an enquiry, open the Contact page and use the email enquiry form. It will open your email app; review the draft and press Send there. Please do not include medical records or sensitive health details in a general website enquiry.';
+  }
   if(/what is physiotherapy|define physiotherapy|meaning of physiotherapy|physiotherapy mean/.test(q)){
     return 'Physiotherapy is a healthcare profession that helps people improve movement, function and physical activity. Physiotherapists assess movement and use education, appropriate exercise and other treatment approaches to support recovery, manage movement difficulties and help prevent further problems.';
   }
@@ -176,23 +179,23 @@ function getDemoReply(question){
   if(/safe exercise|exercise safely|start exercising/.test(q)){
     return 'Choose activity appropriate to your health, ability and clinician guidance. Start gently, progress gradually and stop if you feel new, sharp or worsening pain, dizziness or unusual shortness of breath. Ask a qualified professional for advice tailored to you.';
   }
-  if(/pain|knee|neck|back|shoulder|ankle|wrist|hip|elbow/.test(q)){
-    return 'Pain can have different causes, so this demo cannot identify what is causing yours or choose an exercise for you. A qualified physiotherapist or doctor can assess your symptoms. Seek urgent medical care for severe or rapidly worsening symptoms, chest pain, major breathing difficulty, sudden weakness, or new loss of bladder or bowel control.';
-  }
   if(/surgery|operation|post.?op|after.*replace|acl|fracture/.test(q)){
     return 'Recovery exercises, movement restrictions and timing after surgery or fracture depend on the procedure and your clinician’s protocol. Please follow the instructions from your surgeon or treating physiotherapist rather than a general website or video.';
+  }
+  if(/pain|knee|neck|back|shoulder|ankle|wrist|hip|elbow/.test(q)){
+    return 'Pain can have different causes, so this demo cannot identify what is causing yours or choose an exercise for you. A qualified physiotherapist or doctor can assess your symptoms. Seek urgent medical care for severe or rapidly worsening symptoms, chest pain, major breathing difficulty, sudden weakness, or new loss of bladder or bowel control.';
   }
   if(/how many|repetition|reps|sets|how often|daily exercise/.test(q)){
     return 'The right number of repetitions, sets and sessions depends on your condition, goals and stage of recovery. This demo cannot prescribe a personal exercise dose. Please follow your physiotherapist’s written plan.';
   }
-  return 'I can share general educational information about physiotherapy, the role of a physiotherapist, benefits, preparing for an appointment, warm-ups, desk habits and exercise safety. Try asking: “What is physiotherapy?” or “What happens at a first physio appointment?” This is a scripted demo, not a real AI or a substitute for clinical advice.';
+  return 'I can share general educational information about physiotherapy, the role of a physiotherapist, benefits, preparing for an appointment, warm-ups, desk habits and exercise safety. Try asking: “What is physiotherapy?” or “How can I book an appointment?” This is a scripted demo, not a real AI or a substitute for clinical advice.';
 }
 function ask(){
   const input=document.getElementById('chatinput');
   const question=input.value.trim();
   if(!question)return;
   const log=document.getElementById('chatlog');
-  log.textContent+='\\n\\nYou: '+question+'\\n\\nDemo assistant: '+getDemoReply(question);
+  log.textContent+='\n\nYou: '+question+'\n\nDemo assistant: '+getDemoReply(question);
   input.value='';
   log.scrollTop=log.scrollHeight;
 }document.getElementById('chatinput').addEventListener('keydown',e=>{if(e.key==='Enter')ask()});
