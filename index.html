@@ -153,7 +153,49 @@ const data=[['Neck','Gentle neck rotation','Slowly turn your head within a comfo
 function show(id){document.querySelectorAll('main>section').forEach(s=>s.classList.add('hide'));document.getElementById(id).classList.remove('hide');document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));scrollTo(0,0);if(id==='exercises')renderExercises()}document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>show(b.dataset.page));
 function renderExercises(q){q=(q??document.getElementById('exSearch').value).toLowerCase();document.getElementById('exerciseCards').innerHTML=data.filter(x=>x.join(' ').toLowerCase().includes(q)).map(x=>'<article class="card"><span class="tag">'+x[0]+'</span><h3>'+x[1]+'</h3><p class="muted">'+x[2]+'</p><small>Use only if appropriate for your condition; stop if painful.</small></article>').join('')||'<p>No results.</p>'}
 function searchHome(){show('exercises');document.getElementById('exSearch').value=document.getElementById('homeSearch').value;renderExercises()}
-function ask(){let i=document.getElementById('chatinput'),q=i.value.trim();if(!q)return;let l=document.getElementById('chatlog');l.textContent+='\n\nYou: '+q+'\n\nDemo assistant: I can provide general educational information, but cannot diagnose or prescribe an individual plan. Ask your physiotherapist or surgeon about personal symptoms or post-operative care.';i.value='';l.scrollTop=l.scrollHeight}document.getElementById('chatinput').addEventListener('keydown',e=>{if(e.key==='Enter')ask()});
+function getDemoReply(question){
+  const q=question.toLowerCase().replace(/[^a-z0-9\\s]/g,' ').replace(/\\s+/g,' ').trim();
+  if(/what is physiotherapy|define physiotherapy|meaning of physiotherapy|physiotherapy mean/.test(q)){
+    return 'Physiotherapy is a healthcare profession that helps people improve movement, function and physical activity. Physiotherapists assess movement and use education, appropriate exercise and other treatment approaches to support recovery, manage movement difficulties and help prevent further problems.';
+  }
+  if(/what does a physiotherapist do|physiotherapist do|role of physiotherapist/.test(q)){
+    return 'A physiotherapist discusses your health and activity goals, assesses movement and function, explains findings, and works with you on an appropriate care plan. The plan depends on your individual assessment and medical situation.';
+  }
+  if(/benefit|why physiotherapy|how physiotherapy help/.test(q)){
+    return 'Physiotherapy may help people improve mobility, strength, balance and everyday function; recover after some injuries or operations; and manage certain movement-related conditions. The likely benefits depend on the person and their condition.';
+  }
+  if(/first session|first appointment|what happen.*appointment|physio appointment/.test(q)){
+    return 'At a first physiotherapy appointment, the clinician may ask about your symptoms, medical history and goals, then assess relevant movement and function with your consent. Wear comfortable clothing and bring relevant reports or a medication list if requested by your clinic.';
+  }
+  if(/warm.?up|before exercise/.test(q)){
+    return 'A warm-up is a short period of easy movement before activity. It should feel comfortable and gradually prepare you for the activity ahead. Follow any limits given by your clinician, and do not use a warm-up to push through pain.';
+  }
+  if(/posture|sitting|desk|computer/.test(q)){
+    return 'For desk work, try changing position regularly, taking comfortable movement breaks and arranging your screen and chair so you can work without unnecessary strain. There is no single perfect posture that everyone must hold all day.';
+  }
+  if(/safe exercise|exercise safely|start exercising/.test(q)){
+    return 'Choose activity appropriate to your health, ability and clinician guidance. Start gently, progress gradually and stop if you feel new, sharp or worsening pain, dizziness or unusual shortness of breath. Ask a qualified professional for advice tailored to you.';
+  }
+  if(/pain|knee|neck|back|shoulder|ankle|wrist|hip|elbow/.test(q)){
+    return 'Pain can have different causes, so this demo cannot identify what is causing yours or choose an exercise for you. A qualified physiotherapist or doctor can assess your symptoms. Seek urgent medical care for severe or rapidly worsening symptoms, chest pain, major breathing difficulty, sudden weakness, or new loss of bladder or bowel control.';
+  }
+  if(/surgery|operation|post.?op|after.*replace|acl|fracture/.test(q)){
+    return 'Recovery exercises, movement restrictions and timing after surgery or fracture depend on the procedure and your clinician’s protocol. Please follow the instructions from your surgeon or treating physiotherapist rather than a general website or video.';
+  }
+  if(/how many|repetition|reps|sets|how often|daily exercise/.test(q)){
+    return 'The right number of repetitions, sets and sessions depends on your condition, goals and stage of recovery. This demo cannot prescribe a personal exercise dose. Please follow your physiotherapist’s written plan.';
+  }
+  return 'I can share general educational information about physiotherapy, the role of a physiotherapist, benefits, preparing for an appointment, warm-ups, desk habits and exercise safety. Try asking: “What is physiotherapy?” or “What happens at a first physio appointment?” This is a scripted demo, not a real AI or a substitute for clinical advice.';
+}
+function ask(){
+  const input=document.getElementById('chatinput');
+  const question=input.value.trim();
+  if(!question)return;
+  const log=document.getElementById('chatlog');
+  log.textContent+='\\n\\nYou: '+question+'\\n\\nDemo assistant: '+getDemoReply(question);
+  input.value='';
+  log.scrollTop=log.scrollHeight;
+}document.getElementById('chatinput').addEventListener('keydown',e=>{if(e.key==='Enter')ask()});
 const CONTACT_EMAIL = 'dr.srinivasvadla@devilsphysio.com';
 document.getElementById('contactForm').addEventListener('submit',e=>{
   e.preventDefault();
