@@ -11,19 +11,22 @@
 <section id="contact" class="hide section">
   <div class="eyebrow">GET IN TOUCH</div>
   <h2>Contact Devils Physio</h2>
-  <p class="muted">For questions about the website or educational content, use the form below. Do not include private medical records or urgent health concerns.</p>
-  <div class="warning">This form is not connected to a server yet. Your message will not be sent until an official contact email is configured.</div>
+  <p class="muted">For questions about the website or educational content, contact us using the details below. Please do not send private medical records or urgent health concerns through this form.</p>
+  <div class="cards">
+    <article class="card"><span class="tag">Email</span><h3><a href="mailto:dr.srinivasvadla@devilsphysio.com">dr.srinivasvadla@devilsphysio.com</a></h3><p class="muted">Tap to open your email app.</p></article>
+    <article class="card"><span class="tag">Phone</span><h3><a href="tel:+919700418982">+91 97004 18982</a></h3><p class="muted">Tap to call Devils Physio.</p></article>
+  </div>
+  <div class="warning">This website form opens a draft in your email app. It does not send or store messages on the website. You must press Send in your email app to deliver the message.</div>
   <form class="card contact-form" id="contactForm">
     <label for="contactName">Your name</label>
-    <input id="contactName" name="name" required maxlength="80" placeholder="Enter your name">
+    <input id="contactName" name="name" required maxlength="80" autocomplete="name" placeholder="Enter your name">
     <label for="contactEmail">Your email</label>
-    <input id="contactEmail" name="email" type="email" required maxlength="120" placeholder="Enter your email address">
+    <input id="contactEmail" name="email" type="email" required maxlength="120" autocomplete="email" placeholder="Enter your email address">
     <label for="contactMessage">Message</label>
     <textarea id="contactMessage" name="message" required maxlength="2000" rows="5" placeholder="Write your message"></textarea>
-    <button class="primary" type="submit">Prepare message</button>
+    <button class="primary" type="submit">Open email draft</button>
     <p id="contactStatus" class="muted" role="status" aria-live="polite"></p>
   </form>
-  <p class="muted">Official Devils Physio contact email: to be added.</p>
 </section></main><div class="footer">Devils Physio · Educational information only · Not a substitute for professional care</div>
 <script>
 const data=[['Neck','Gentle neck rotation','Slowly turn your head within a comfortable range; do not force end range.'],['Shoulder','Shoulder rolls','Relax your shoulders and make small circles.'],['Elbow','Elbow bend and straighten','Bend and straighten gently without forcing.'],['Wrist / Hand','Wrist circles','Move your wrist in small, comfortable circles.'],['Upper Back','Seated thoracic movement','Sit comfortably and gently open your chest.'],['Lower Back','Pelvic tilts','Gently tilt pelvis on a comfortable surface, only if appropriate.'],['Hip','Standing hip shift','Hold stable support and shift weight gently side to side.'],['Knee','Seated knee extension','Slowly straighten the knee within comfort; post-op users need clinician approval.'],['Ankle / Foot','Ankle pumps','Point and flex your ankle gently.'],['Full Body','Easy walking','Walk at a comfortable pace if safe and suitable.']];
@@ -31,7 +34,7 @@ function show(id){document.querySelectorAll('main>section').forEach(s=>s.classLi
 function renderExercises(q){q=(q??document.getElementById('exSearch').value).toLowerCase();document.getElementById('exerciseCards').innerHTML=data.filter(x=>x.join(' ').toLowerCase().includes(q)).map(x=>'<article class="card"><span class="tag">'+x[0]+'</span><h3>'+x[1]+'</h3><p class="muted">'+x[2]+'</p><small>Use only if appropriate for your condition; stop if painful.</small></article>').join('')||'<p>No results.</p>'}
 function searchHome(){show('exercises');document.getElementById('exSearch').value=document.getElementById('homeSearch').value;renderExercises()}
 function ask(){let i=document.getElementById('chatinput'),q=i.value.trim();if(!q)return;let l=document.getElementById('chatlog');l.textContent+='\n\nYou: '+q+'\n\nDemo assistant: I can provide general educational information, but cannot diagnose or prescribe an individual plan. Ask your physiotherapist or surgeon about personal symptoms or post-operative care.';i.value='';l.scrollTop=l.scrollHeight}document.getElementById('chatinput').addEventListener('keydown',e=>{if(e.key==='Enter')ask()});
-const CONTACT_EMAIL = '';
+const CONTACT_EMAIL = 'dr.srinivasvadla@devilsphysio.com';
 document.getElementById('contactForm').addEventListener('submit',e=>{
   e.preventDefault();
   const status=document.getElementById('contactStatus');
@@ -39,11 +42,11 @@ document.getElementById('contactForm').addEventListener('submit',e=>{
   const email=document.getElementById('contactEmail').value.trim();
   const message=document.getElementById('contactMessage').value.trim();
   if(!name||!email||!message){status.textContent='Please complete all fields.';return;}
-  if(!CONTACT_EMAIL){status.textContent='Your details are filled in, but the message has NOT been sent. The Devils Physio contact email still needs to be configured.';return;}
   const subject=encodeURIComponent('Devils Physio website enquiry');
-  const body=encodeURIComponent('Name: '+name+'\\nReply email: '+email+'\\n\\n'+message);
+  const body=encodeURIComponent('Name: '+name+'\nReply email: '+email+'\n\n'+message);
+  status.textContent='Opening your email app with a draft. Press Send there to deliver it.';
   window.location.href='mailto:'+CONTACT_EMAIL+'?subject='+subject+'&body='+body;
-  status.textContent='Your email app should open with the message prepared. Send it there to complete delivery.';
 });
+
 renderExercises('');
 </script></body></html>
