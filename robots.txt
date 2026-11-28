@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://srinivasvadla0007-art.github.io/devils-physio/sitemap.xml
