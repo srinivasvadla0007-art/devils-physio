@@ -48,6 +48,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .brand{display:flex;align-items:center;gap:10px;min-width:max-content;text-decoration:none;color:var(--ink)}
 .brand-mark{width:43px;height:43px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(145deg,#e3f5ef,#e5f1ff);color:var(--teal);font-size:25px;font-weight:900}
 .brand-name{font-size:20px;line-height:1.1;font-weight:850;letter-spacing:-.5px}
+.brand>span:last-child{display:flex;flex-direction:column;gap:3px}.brand-name,.brand-tag{display:block}
 .brand-name span{color:var(--teal)}
 .brand-tag{font-size:11px;color:var(--muted);letter-spacing:.04em;margin-top:3px}
 nav{display:flex;align-items:center;gap:6px;overflow-x:auto;scrollbar-width:thin;max-width:78%;padding:3px}
@@ -477,6 +478,25 @@ function show(id){
  if(history && history.replaceState) history.replaceState(null,'','#'+id);
 }
 document.querySelectorAll('nav button[data-page]').forEach(button=>button.addEventListener('click',()=>show(button.dataset.page)));
+function syncActiveNav(){
+ const header=document.querySelector('.site-header');
+ const marker=window.scrollY+(header?header.offsetHeight:0)+90;
+ let current='home';
+ document.querySelectorAll('main>section[id]').forEach(section=>{
+  if(section.offsetTop<=marker)current=section.id;
+ });
+ document.querySelectorAll('nav button[data-page]').forEach(button=>{
+  button.classList.toggle('active',button.dataset.page===current);
+ });
+}
+let navSyncPending=false;
+window.addEventListener('scroll',()=>{
+ if(navSyncPending)return;
+ navSyncPending=true;
+ requestAnimationFrame(()=>{syncActiveNav();navSyncPending=false;});
+},{passive:true});
+window.addEventListener('resize',syncActiveNav,{passive:true});
+
 
 function renderExercises(query){
  const input=document.getElementById('exSearch');
@@ -572,6 +592,7 @@ document.getElementById('contactForm').addEventListener('submit',event=>{
 });
 
 renderExercises('');
+syncActiveNav();
 const initial=location.hash.replace('#','');
 if(initial&&document.getElementById(initial))setTimeout(()=>show(initial),120);
 </script>
