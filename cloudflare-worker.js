@@ -149,9 +149,11 @@ export default {
         temperature: 0.2
       });
 
-      const reply = result && typeof result.response === "string"
+      const reply = typeof result?.response === "string"
         ? result.response.trim()
-        : "";
+        : typeof result?.choices?.[0]?.message?.content === "string"
+          ? result.choices[0].message.content.trim()
+          : "";
 
       if (!reply) {
         return jsonResponse({ error: "The AI service returned an empty reply. Please try again later." }, 502, origin);
