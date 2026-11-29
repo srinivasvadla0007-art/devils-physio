@@ -146,14 +146,21 @@ export default {
           ...messages
         ],
         max_completion_tokens: 450,
-        temperature: 0.2
+        temperature: 0.2,
+        reasoning_effort: "low",
+        chat_template_kwargs: {
+          enable_thinking: false
+        }
       });
 
+      const messageContent = result?.choices?.[0]?.message?.content;
       const reply = typeof result?.response === "string"
         ? result.response.trim()
-        : typeof result?.choices?.[0]?.message?.content === "string"
-          ? result.choices[0].message.content.trim()
-          : "";
+        : typeof messageContent === "string"
+          ? messageContent.trim()
+          : Array.isArray(messageContent)
+            ? messageContent.map((part) => typeof part?.text === "string" ? part.text : "").join("").trim()
+            : "";
 
       if (!reply) {
         return jsonResponse({ error: "The AI service returned an empty reply. Please try again later." }, 502, origin);
