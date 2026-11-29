@@ -147,7 +147,6 @@ export default {
         ],
         max_completion_tokens: 450,
         temperature: 0.2,
-        reasoning_effort: "low",
         chat_template_kwargs: {
           enable_thinking: false
         }
