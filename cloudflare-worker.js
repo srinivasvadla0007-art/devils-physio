@@ -70,7 +70,7 @@ export default {
       });
     }
 
-    if (request.method === "GET" && url.pathname === "/health") {
+    if (request.method === "GET" && (url.pathname === "/" || url.pathname === "/health")) {
       return jsonResponse({
         ok: true,
         service: "Devils Physio AI",
