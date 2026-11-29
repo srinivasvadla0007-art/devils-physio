@@ -235,16 +235,22 @@ async function ask(){
     status.textContent='Please keep your question under 1,200 characters.';
     return;
   }
+
   aiBusy=true;
   input.disabled=true;
   sendButton.disabled=true;
-  status.textContent='Connecting to the AI assistant…';
+  sendButton.textContent='Sending…';
+  status.textContent='Connecting to the AI assistant. The first reply may take a little longer…';
   aiMessages.push({role:'user',content:question});
+
+  const controller=new AbortController();
+  const timeoutId=setTimeout(()=>controller.abort(),45000);
   try{
     const response=await fetch(AI_ENDPOINT,{
       method:'POST',
       headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({messages:aiMessages.slice(-6)})
+      body:JSON.stringify({messages:aiMessages.slice(-6)}),
+      signal:controller.signal
     });
     let data={};
     try{data=await response.json()}catch(_parseError){
@@ -259,11 +265,19 @@ async function ask(){
     status.textContent='AI response received. This is general education, not personal medical advice.';
   }catch(error){
     aiMessages.pop();
-    status.textContent=(error && error.message) ? error.message : 'Could not connect to the AI service. Please try again later.';
+    if(error && error.name==='AbortError'){
+      status.textContent='The AI response took longer than 45 seconds. Please try once more. If it happens again, check Cloudflare Worker logs and AI usage.';
+    }else if(error && error.message==='Failed to fetch'){
+      status.textContent='Could not reach the AI service. Please check the connection and Cloudflare Worker logs.';
+    }else{
+      status.textContent=(error && error.message) ? error.message : 'Could not connect to the AI service. Please try again later.';
+    }
   }finally{
+    clearTimeout(timeoutId);
     aiBusy=false;
     input.disabled=false;
     sendButton.disabled=false;
+    sendButton.textContent='Send';
     log.scrollTop=log.scrollHeight;
     input.focus();
   }
