@@ -145,7 +145,7 @@ export default {
           { role: "system", content: SYSTEM_PROMPT },
           ...messages
         ],
-        max_tokens: 450,
+        max_completion_tokens: 450,
         temperature: 0.2
       });
 
