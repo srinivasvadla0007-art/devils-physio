@@ -283,6 +283,29 @@ h3{font-size:18px;margin:8px 0}
  .dashboard-chatbox form.search.chat input#chatinput{flex:1 1 0%;width:0;min-width:0}
  .dashboard-chatbox form.search.chat button#aiSendButton{width:auto;flex:0 0 auto;min-width:48px}
 }
+
+/* Responsive embedded exercise video library */
+.video-player-layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(275px,.85fr);gap:16px;align-items:start;margin:18px 0 22px}
+.video-player-main{min-width:0;background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px;box-shadow:var(--shadow)}
+.video-player-screen{position:relative;width:100%;aspect-ratio:16/9;min-height:180px;overflow:hidden;background:#102b3b;border-radius:13px}
+.video-player-screen iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video-player-placeholder{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:20px;text-align:center;color:#eaf8f5}
+.video-player-placeholder strong{font-size:18px}
+.video-player-placeholder span:last-child{font-size:13px;color:#c7dedc}
+.video-play-mark{display:grid;place-items:center;width:54px;height:54px;border-radius:50%;background:#0f766e;color:#fff;font-size:22px;padding-left:4px}
+.video-now-playing{margin-top:12px;font-weight:800;color:var(--ink);font-size:15px}
+.video-picker{background:linear-gradient(145deg,#f3fbfa,#f5f9ff);border:1px solid var(--line);border-radius:18px;padding:14px;min-width:0}
+.video-picker h3{font-size:15px;margin:0 0 9px;color:var(--ink)}
+.video-provider-heading{margin-top:16px!important;padding-top:14px;border-top:1px solid var(--line)}
+.video-choice-list{display:grid;grid-template-columns:1fr;gap:7px}
+.video-choice{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;min-width:0;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);text-align:left;cursor:pointer}
+.video-choice span{font-size:13px;font-weight:800;line-height:1.35}
+.video-choice small{font-size:11px;color:var(--muted)}
+.video-choice:hover,.video-choice:focus-visible{border-color:#7dbdb0;outline:2px solid #d7eeea;outline-offset:1px}
+.video-choice[aria-pressed="true"]{background:#e5f4f0;border-color:var(--teal);box-shadow:inset 3px 0 0 var(--teal)}
+@media(max-width:760px){.video-player-layout{grid-template-columns:1fr}.video-player-main{padding:10px}.video-picker{padding:12px}.video-choice-list{grid-template-columns:repeat(2,minmax(0,1fr))}.video-choice{min-height:66px}.video-player-screen{min-height:0}}
+@media(max-width:430px){.video-choice-list{grid-template-columns:1fr 1fr;gap:6px}.video-choice{padding:9px 10px}.video-choice span{font-size:12px}.video-choice small{font-size:10px}.video-player-placeholder strong{font-size:16px}}
+
 </style>
 </head><body>
 <header class="site-header">
@@ -456,14 +479,41 @@ h3{font-size:18px;margin:8px 0}
 </section>
 
 <section id="videos" class="section">
-  <div class="section-top"><div><div class="eyebrow">TRUSTED VIDEO LEARNING</div><h2>Exercise video library</h2><p class="section-intro">Explore educational demonstrations published by NHS hospital services and an orthopaedic professional association.</p></div></div>
-  <div class="warning">These are external educational resources, not personal exercise instructions. Ask your treating physiotherapist which activities are appropriate, especially after surgery, fracture or injury. Follow your own written restrictions.</div>
-  <div class="cards">
-    <article class="card"><span class="tag">NHS hospital · Multiple body regions</span><h3>Neck, back, elbow, knee, shoulder, hand and ankle</h3><p>Whittington Health provides exercise videos across several body regions and selected condition-education topics.</p><a class="btn btn-primary" href="https://www.whittington.nhs.uk/default.asp?c=26915" target="_blank" rel="noopener noreferrer">Open Whittington NHS videos ↗</a><p><small>Publisher: Whittington Health NHS Trust.</small></p></article>
-    <article class="card"><span class="tag">University hospital · Upper limb &amp; trunk</span><h3>Shoulder, calf, hip and trunk demonstrations</h3><p>Oxford University Hospitals lists upper-limb, calf, hip and trunk movement education videos for patients.</p><a class="btn btn-primary" href="https://www.ouh.nhs.uk/physiotherapy/outpatients/videos/" target="_blank" rel="noopener noreferrer">Open Oxford hospital videos ↗</a><p><small>Publisher: Oxford University Hospitals NHS Foundation Trust.</small></p></article>
-    <article class="card"><span class="tag">Orthopaedic association · By body part</span><h3>Shoulder, elbow, forearm, hip, knee and foot/ankle</h3><p>The Orthopaedic Trauma Association provides physical therapy video categories organised by body area.</p><a class="btn btn-primary" href="https://ota.org/for-patients/find-info-body-part/physical-therapy-videos" target="_blank" rel="noopener noreferrer">Open orthopaedic video library ↗</a><p><small>Publisher: Orthopaedic Trauma Association.</small></p></article>
+  <div class="section-top"><div><div class="eyebrow">TRUSTED VIDEO LEARNING</div><h2>Exercise video library</h2><p class="section-intro">Choose a verified hospital education video and watch it here on Devils Physio.</p></div></div>
+  <div class="warning">These videos are general education only, not personal exercise instructions. Ask your treating physiotherapist which activities are suitable, especially after surgery, fracture or injury. Follow your own written restrictions.</div>
+  <div class="video-player-layout">
+    <div class="video-player-main">
+      <div class="video-player-screen" id="videoPlayerScreen" aria-label="Exercise video player">
+        <div class="video-player-placeholder" id="videoPlayerPlaceholder"><span class="video-play-mark" aria-hidden="true">▶</span><strong>Choose a video to play</strong><span>Videos load here when you select one from the list.</span></div>
+      </div>
+      <div class="video-now-playing" id="videoNowPlaying" aria-live="polite">No video selected yet.</div>
+      <p class="footer-meta">Video playback is provided by YouTube. YouTube may receive technical information when you choose to load a video. No video is loaded until you select one.</p>
+    </div>
+    <aside class="video-picker" aria-label="Choose an exercise video">
+      <h3>Whittington Health NHS</h3>
+      <div class="video-choice-list">
+        <button class="video-choice" type="button" data-video-id="fTUKGwC_-WE" data-video-title="Neck exercises" data-video-publisher="Whittington Health NHS Trust" aria-pressed="false"><span>Neck exercises</span><small>Whittington NHS</small></button>
+        <button class="video-choice" type="button" data-video-id="XVoaDoOlvZ0" data-video-title="Elbow exercises" data-video-publisher="Whittington Health NHS Trust" aria-pressed="false"><span>Elbow exercises</span><small>Whittington NHS</small></button>
+        <button class="video-choice" type="button" data-video-id="nMkxh1Alz2A" data-video-title="Knee exercises" data-video-publisher="Whittington Health NHS Trust" aria-pressed="false"><span>Knee exercises</span><small>Whittington NHS</small></button>
+        <button class="video-choice" type="button" data-video-id="8TSleFg_Etw" data-video-title="Shoulder exercises" data-video-publisher="Whittington Health NHS Trust" aria-pressed="false"><span>Shoulder exercises</span><small>Whittington NHS</small></button>
+        <button class="video-choice" type="button" data-video-id="sNxyYCaQbFw" data-video-title="Fingers, hands and wrist exercises" data-video-publisher="Whittington Health NHS Trust" aria-pressed="false"><span>Fingers, hands and wrist</span><small>Whittington NHS</small></button>
+        <button class="video-choice" type="button" data-video-id="LWGGQYPWPX0" data-video-title="Toes, feet and ankle exercises" data-video-publisher="Whittington Health NHS Trust" aria-pressed="false"><span>Toes, feet and ankle</span><small>Whittington NHS</small></button>
+      </div>
+      <h3 class="video-provider-heading">Oxford University Hospitals</h3>
+      <div class="video-choice-list">
+        <button class="video-choice" type="button" data-video-id="uxHBVaYMs4k" data-video-title="Anterior deltoid: short lever and long lever" data-video-publisher="Oxford University Hospitals NHS Foundation Trust" aria-pressed="false"><span>Anterior deltoid</span><small>Short lever and long lever</small></button>
+        <button class="video-choice" type="button" data-video-id="BYByzusYlk4" data-video-title="Shoulder blade and rotator cuff exercise in standing 1" data-video-publisher="Oxford University Hospitals NHS Foundation Trust" aria-pressed="false"><span>Shoulder blade and rotator cuff</span><small>Standing · 1</small></button>
+        <button class="video-choice" type="button" data-video-id="-IMZ90bI0Io" data-video-title="Calf stretch 1: gastrocnemius" data-video-publisher="Oxford University Hospitals NHS Foundation Trust" aria-pressed="false"><span>Calf stretch</span><small>Gastrocnemius · 1</small></button>
+        <button class="video-choice" type="button" data-video-id="00F9lhGJYko" data-video-title="Gluteus medius hip strengthening level 1" data-video-publisher="Oxford University Hospitals NHS Foundation Trust" aria-pressed="false"><span>Gluteus medius hip strengthening</span><small>Level 1</small></button>
+      </div>
+    </aside>
   </div>
-  <p class="footer-meta">External sites have their own content, language, availability, captions and privacy practices. Some videos may be in English without Telugu subtitles.</p>
+  <div class="cards">
+    <article class="card"><span class="tag">NHS hospital · Multiple body regions</span><h3>Whittington Health exercise videos</h3><p>Open the complete official exercise video library from Whittington Health.</p><a class="btn btn-secondary" href="https://www.whittington.nhs.uk/default.asp?c=26915" target="_blank" rel="noopener noreferrer">Open full Whittington library ↗</a><p><small>Publisher: Whittington Health NHS Trust.</small></p></article>
+    <article class="card"><span class="tag">University hospital · Upper limb &amp; trunk</span><h3>Oxford University Hospitals videos</h3><p>Browse the complete official upper-limb, lower-limb and trunk video collection.</p><a class="btn btn-secondary" href="https://www.ouh.nhs.uk/physiotherapy/outpatients/videos/" target="_blank" rel="noopener noreferrer">Open full Oxford library ↗</a><p><small>Publisher: Oxford University Hospitals NHS Foundation Trust.</small></p></article>
+    <article class="card"><span class="tag">Orthopaedic association · By body part</span><h3>Orthopaedic Trauma Association</h3><p>Browse physical therapy video categories organised by body area.</p><a class="btn btn-secondary" href="https://ota.org/for-patients/find-info-body-part/physical-therapy-videos" target="_blank" rel="noopener noreferrer">Open orthopaedic video library ↗</a><p><small>Publisher: Orthopaedic Trauma Association.</small></p></article>
+  </div>
+  <p class="footer-meta">Publishers provide these videos for education. Their own sites determine availability, captions, language and viewing terms. Some videos may be in English without Telugu subtitles.</p>
 </section>
 
 <section id="about" class="section">
@@ -711,6 +761,25 @@ document.getElementById('contactForm').addEventListener('submit',event=>{
  status.textContent='Opening your email app with a draft. Press Send there to deliver it.';
  window.location.href='mailto:'+CONTACT_EMAIL+'?subject='+subject+'&body='+bodyText;
 });
+const videoChoices=[...document.querySelectorAll('.video-choice[data-video-id]')];
+const videoScreen=document.getElementById('videoPlayerScreen');
+const videoNowPlaying=document.getElementById('videoNowPlaying');
+videoChoices.forEach(choice=>choice.addEventListener('click',()=>{
+ const id=choice.dataset.videoId;
+ const title=choice.dataset.videoTitle;
+ const publisher=choice.dataset.videoPublisher;
+ if(!/^[A-Za-z0-9_-]{11}$/.test(id||''))return;
+ const frame=document.createElement('iframe');
+ frame.src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(id)+'?rel=0';
+ frame.title=title+' — '+publisher;
+ frame.loading='lazy';
+ frame.referrerPolicy='strict-origin-when-cross-origin';
+ frame.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+ frame.allowFullscreen=true;
+ videoScreen.replaceChildren(frame);
+ videoNowPlaying.textContent='Now playing: '+title+' · '+publisher;
+ videoChoices.forEach(item=>item.setAttribute('aria-pressed',String(item===choice)));
+}));
 renderExercises('');syncActiveNav();
 const initial=location.hash.replace('#','');if(initial&&document.getElementById(initial))setTimeout(()=>show(initial),120);
 </script>
