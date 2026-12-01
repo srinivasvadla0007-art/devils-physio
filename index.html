@@ -252,6 +252,25 @@ h3{font-size:18px;margin:8px 0}
  .body-area-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
  .body-area-tile{min-height:64px;flex-direction:row;justify-content:flex-start;padding:0 12px;gap:10px}
 }
+
+/* Mobile navigation: keep every destination accessible without horizontal clipping */
+.mobile-nav-toggle{display:none;align-items:center;justify-content:center;gap:8px;border:1px solid #c9e4dc;border-radius:12px;background:#edf8f5;color:#0b5f59;padding:9px 12px;font-size:13px;font-weight:800}
+.mobile-nav-toggle .menu-icon{font-size:18px;line-height:1}
+@media(max-width:760px){
+ .header-inner{display:flex;flex-wrap:wrap;gap:10px;padding:8px 14px}
+ .brand{flex:1 1 auto;min-width:0}
+ .mobile-nav-toggle{display:inline-flex;flex:0 0 auto}
+ .site-header nav#mainNav{display:none;order:3;width:100%;max-width:none;padding:10px 0 3px;margin:0;border-top:1px solid var(--line);grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;overflow:visible}
+ .site-header nav#mainNav.open{display:grid}
+ .site-header nav#mainNav button{width:100%;white-space:normal;text-align:center;padding:11px 8px;border:1px solid var(--line);border-radius:12px;background:#fff;font-size:12px}
+ .site-header nav#mainNav button.active{background:#e5f4f0;border-color:#b9ddd2;color:var(--teal-dark)}
+}
+@media(max-width:360px){
+ .brand-name{font-size:19px}
+ .brand-tag{font-size:10px}
+ .mobile-nav-toggle{padding:8px 10px}
+ .site-header nav#mainNav{grid-template-columns:1fr 1fr}
+}
 </style>
 </head><body>
 <header class="site-header">
@@ -260,7 +279,8 @@ h3{font-size:18px;margin:8px 0}
       <span class="brand-mark" aria-hidden="true">✚</span>
       <span><span class="brand-name">Devils<span>Physio</span></span><span class="brand-tag">Rehab · Exercise · Recover</span></span>
     </a>
-    <nav aria-label="Main navigation">
+    <button class="mobile-nav-toggle" id="navToggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mainNav"><span class="menu-icon" aria-hidden="true">☰</span><span class="menu-label">Menu</span></button>
+    <nav id="mainNav" aria-label="Main navigation">
       <button class="active" data-page="home" type="button">Home</button>
       <button data-page="exercises" type="button">Exercises</button>
       <button data-page="surgery" type="button">Post-Surgery</button>
@@ -576,7 +596,23 @@ function show(id){
  document.querySelectorAll('nav button[data-page]').forEach(button=>button.classList.toggle('active',button.dataset.page===id));
  if(history&&history.replaceState)history.replaceState(null,'','#'+id);
 }
-document.querySelectorAll('nav button[data-page]').forEach(button=>button.addEventListener('click',()=>show(button.dataset.page)));
+function closeMobileNav(){
+ const nav=document.getElementById('mainNav');
+ const toggle=document.getElementById('navToggle');
+ if(nav)nav.classList.remove('open');
+ if(toggle){toggle.setAttribute('aria-expanded','false');toggle.setAttribute('aria-label','Open navigation menu');const icon=toggle.querySelector('.menu-icon');if(icon)icon.textContent='☰';}
+}
+const navToggle=document.getElementById('navToggle');
+if(navToggle)navToggle.addEventListener('click',()=>{
+ const nav=document.getElementById('mainNav');
+ const willOpen=nav&&!nav.classList.contains('open');
+ if(nav)nav.classList.toggle('open',willOpen);
+ navToggle.setAttribute('aria-expanded',String(Boolean(willOpen)));
+ navToggle.setAttribute('aria-label',willOpen?'Close navigation menu':'Open navigation menu');
+ const icon=navToggle.querySelector('.menu-icon');if(icon)icon.textContent=willOpen?'✕':'☰';
+});
+document.querySelectorAll('nav button[data-page]').forEach(button=>button.addEventListener('click',()=>{show(button.dataset.page);closeMobileNav();}));
+
 function syncActiveNav(){
  const header=document.querySelector('.site-header');
  const threshold=(header?header.offsetHeight:0)+110;
