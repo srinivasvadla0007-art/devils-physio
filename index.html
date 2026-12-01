@@ -579,12 +579,14 @@ function show(id){
 document.querySelectorAll('nav button[data-page]').forEach(button=>button.addEventListener('click',()=>show(button.dataset.page)));
 function syncActiveNav(){
  const header=document.querySelector('.site-header');
- const top=(header?header.offsetHeight:0)+100;
- const assistant=document.getElementById('assistant');
- const ar=assistant.getBoundingClientRect();
- let current='home';
- if(ar.top<window.innerHeight*.72&&ar.bottom>top)current='assistant';
- else document.querySelectorAll('main>section[id]').forEach(section=>{if(section.id!=='home'&&section.getBoundingClientRect().top<=top)current=section.id;});
+ const threshold=(header?header.offsetHeight:0)+110;
+ const anchors=[...document.querySelectorAll('main>section[id]')].filter(section=>section.id!=='home').map(section=>({id:section.id,top:section.getBoundingClientRect().top}));
+ const assistantHeading=document.querySelector('#assistant .assistant-heading');
+ if(assistantHeading)anchors.push({id:'assistant',top:assistantHeading.getBoundingClientRect().top});
+ let current='home',nearest=-Infinity;
+ anchors.forEach(anchor=>{
+  if(anchor.top<=threshold&&anchor.top>nearest){nearest=anchor.top;current=anchor.id;}
+ });
  document.querySelectorAll('nav button[data-page]').forEach(button=>button.classList.toggle('active',button.dataset.page===current));
 }
 let navSyncPending=false;
