@@ -529,7 +529,7 @@ h3{font-size:18px;margin:8px 0}
 <section id="contact" class="section">
   <div class="section-top"><div><div class="eyebrow">GET IN TOUCH</div><h2>Contact Devils Physio</h2><p class="section-intro">For questions about the website or its educational content, contact us by email. Do not send private medical records or urgent health concerns through this form.</p></div></div>
   <div class="cards">
-    <article class="card"><span class="tag">Email</span><h3><a class="contact-link" href="mailto:dr.srinivasvadla@devilsphysio.com">dr.srinivasvadla@devilsphysio.com</a></h3><p>Tap the email address to open your email app.</p></article>
+    <article class="card"><span class="tag">Email</span><h3><a class="contact-link" href="mailto:drdevilsphysio@gmail.com">drdevilsphysio@gmail.com</a></h3><p>Tap the email address to open your email app.</p></article>
     <article class="card"><h3>Before you send</h3><p>The contact form opens a draft in your email app. The website does not receive or store the message. You must press Send in your own email app.</p></article>
   </div>
   <form class="card contact-form" id="contactForm" style="margin-top:14px">
@@ -548,12 +548,12 @@ h3{font-size:18px;margin:8px 0}
   <p class="muted">This notice applies to the current public Devils Physio website, including its educational pages and AI Physio assistant. It explains what the site does and does not collect, how the AI feature sends questions to Cloudflare for processing, and how email enquiries are handled. The site does not currently offer patient accounts, clinical records, appointment booking or online payments.</p>
   <article class="card">
     <h3>Who to contact</h3>
-    <p class="muted">For privacy questions, contact the Devils Physio website operator at <a class="contact-link" href="mailto:dr.srinivasvadla@devilsphysio.com">dr.srinivasvadla@devilsphysio.com</a></p>
+    <p class="muted">For privacy questions, contact the Devils Physio website operator at <a class="contact-link" href="mailto:drdevilsphysio@gmail.com">drdevilsphysio@gmail.com</a></p>
   </article>
   <article class="card">
     <h3>Information this website collects</h3>
     <p class="muted">This version has no user registration, user accounts, appointment booking, payment checkout, patient portal, or website database for contact messages. Exercise search runs in your browser. When you use AI Physio, your question and up to six recent user/assistant messages from the current chat are sent over HTTPS to the Devils Physio Cloudflare Worker and processed by Cloudflare Workers AI to generate a reply. The chat remains in your browser memory until you reload or close the page. The Worker code does not write chat message text to a website database or application logs.</p>
-    <p class="muted">The Contact form opens a draft in your own email application using a mail link. If you choose to send it, your name, reply email address and message are sent through your email provider to dr.srinivasvadla@devilsphysio.com. The website itself does not receive or store that message in a website database. Your email provider and the recipient's mailbox may process and retain the email under their own practices.</p>
+    <p class="muted">The Contact form opens a draft in your own email application using a mail link. If you choose to send it, your name, reply email address and message are sent through your email provider to drdevilsphysio@gmail.com. The website itself does not receive or store that message in a website database. Your email provider and the recipient's mailbox may process and retain the email under their own practices.</p>
   </article>
   <article class="card">
     <h3>AI Physio and Cloudflare Workers AI</h3>
@@ -627,7 +627,7 @@ h3{font-size:18px;margin:8px 0}
   </article>
   <article class="card">
     <h3>Contact</h3>
-    <p class="muted">Questions about these terms can be sent to <a class="contact-link" href="mailto:dr.srinivasvadla@devilsphysio.com">dr.srinivasvadla@devilsphysio.com</a>.</p>
+    <p class="muted">Questions about these terms can be sent to <a class="contact-link" href="mailto:drdevilsphysio@gmail.com">drdevilsphysio@gmail.com</a>.</p>
   </article>
   <div class="warning">These are starter website terms, not a legal opinion or a guarantee of compliance. Have them reviewed by an India-qualified lawyer before offering clinical services, collecting personal or health information, serving children through digital features, or taking payments.</div>
 </section>
@@ -635,7 +635,7 @@ h3{font-size:18px;margin:8px 0}
 
 <footer class="footer">
   <strong>Devils Physio</strong> · Educational information only · Not a substitute for professional care.
-  <div><a href="#privacy" onclick="show('privacy');return false">Privacy Policy</a><a href="#terms" onclick="show('terms');return false">Terms &amp; Conditions</a><a href="mailto:dr.srinivasvadla@devilsphysio.com">Contact</a></div>
+  <div><a href="#privacy" onclick="show('privacy');return false">Privacy Policy</a><a href="#terms" onclick="show('terms');return false">Terms &amp; Conditions</a><a href="mailto:drdevilsphysio@gmail.com">Contact</a></div>
   <div class="footer-meta">Made for simple access to movement and rehabilitation education.</div>
 </footer>
 
@@ -754,7 +754,7 @@ async function ask(){
 }
 document.getElementById('aiChatForm').addEventListener('submit',event=>{event.preventDefault();ask();});
 document.getElementById('chatinput').addEventListener('keydown',event=>{if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();ask();}});
-const CONTACT_EMAIL='dr.srinivasvadla@devilsphysio.com';
+const CONTACT_EMAIL='drdevilsphysio@gmail.com';
 document.getElementById('contactForm').addEventListener('submit',event=>{
  event.preventDefault();const status=document.getElementById('contactStatus'),name=document.getElementById('contactName').value.trim(),email=document.getElementById('contactEmail').value.trim(),message=document.getElementById('contactMessage').value.trim();
  if(!name||!email||!message){status.textContent='Please complete all fields.';return;}
