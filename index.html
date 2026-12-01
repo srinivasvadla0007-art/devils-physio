@@ -601,15 +601,25 @@ function renderExercises(query){
  if(count)count.textContent=results.length+' of '+data.length+' body-area entries shown.';
 }
 function searchHome(){
- const q=document.getElementById('homeSearch').value.trim();
- document.getElementById('exSearch').value=q;renderExercises(q);show('exercises');
+ const homeInput=document.getElementById('homeSearch');
+ const exerciseInput=document.getElementById('exSearch');
+ const q=(homeInput?homeInput.value:(exerciseInput?exerciseInput.value:'')).trim();
+ if(exerciseInput)exerciseInput.value=q;
+ renderExercises(q);show('exercises');
 }
 function quickSearch(q){
- document.getElementById('homeSearch').value=q;document.getElementById('exSearch').value=q;renderExercises(q);show('exercises');
+ const exerciseInput=document.getElementById('exSearch');
+ if(exerciseInput)exerciseInput.value=q;
+ renderExercises(q);show('exercises');
 }
-function clearExerciseSearch(){document.getElementById('exSearch').value='';document.getElementById('homeSearch').value='';renderExercises('');}
+function clearExerciseSearch(){
+ const exerciseInput=document.getElementById('exSearch');
+ const homeInput=document.getElementById('homeSearch');
+ if(exerciseInput)exerciseInput.value='';
+ if(homeInput)homeInput.value='';
+ renderExercises('');
+}
 document.getElementById('exSearch').addEventListener('input',()=>renderExercises());
-document.getElementById('homeSearch').addEventListener('keydown',event=>{if(event.key==='Enter')searchHome()});
 const dailyChecks=[...document.querySelectorAll('.daily-check')];
 function updateDailyProgress(){
  const count=dailyChecks.filter(item=>item.checked).length;
