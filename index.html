@@ -627,7 +627,7 @@ document.querySelectorAll('nav button[data-page]').forEach(button=>button.addEve
 
 function syncActiveNav(){
  const header=document.querySelector('.site-header');
- const threshold=(header?header.offsetHeight:0)+110;
+ const threshold=(header?header.offsetHeight:0)+Math.max(180,window.innerHeight*0.3);
  const anchors=[...document.querySelectorAll('main>section[id]')].filter(section=>section.id!=='home').map(section=>({id:section.id,top:section.getBoundingClientRect().top}));
  const assistantHeading=document.querySelector('#assistant .assistant-heading');
  if(assistantHeading)anchors.push({id:'assistant',top:assistantHeading.getBoundingClientRect().top});
