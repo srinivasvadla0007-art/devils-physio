@@ -487,6 +487,7 @@ h3{font-size:18px;margin:8px 0}
         <div class="video-player-placeholder" id="videoPlayerPlaceholder"><span class="video-play-mark" aria-hidden="true">▶</span><strong>Choose a video to play</strong><span>Videos load here when you select one from the list.</span></div>
       </div>
       <div class="video-now-playing" id="videoNowPlaying" aria-live="polite">No video selected yet.</div>
+      <p class="footer-meta video-fallback" id="videoFallback">If the embedded video is unavailable, <a id="videoOpenLink" href="https://www.whittington.nhs.uk/default.asp?c=26915" target="_blank" rel="noopener noreferrer">open the official video library</a>.</p>
       <p class="footer-meta">Video playback is provided by YouTube. YouTube may receive technical information when you choose to load a video. No video is loaded until you select one.</p>
     </div>
     <aside class="video-picker" aria-label="Choose an exercise video">
@@ -543,7 +544,7 @@ h3{font-size:18px;margin:8px 0}
 <section id="privacy" class="section policy-section">
   <div class="eyebrow">YOUR INFORMATION</div>
   <h2>Privacy Policy</h2>
-  <p class="muted"><strong>Last updated: 29 November 2026</strong></p>
+  <p class="muted"><strong>Last updated: 1 December 2026</strong></p>
   <p class="muted">This notice applies to the current public Devils Physio website, including its educational pages and AI Physio assistant. It explains what the site does and does not collect, how the AI feature sends questions to Cloudflare for processing, and how email enquiries are handled. The site does not currently offer patient accounts, clinical records, appointment booking or online payments.</p>
   <article class="card">
     <h3>Who to contact</h3>
@@ -562,7 +563,7 @@ h3{font-size:18px;margin:8px 0}
   <article class="card">
     <h3>Technical information</h3>
     <p class="muted">Devils Physio is hosted on GitHub Pages. For security, GitHub logs and stores visitors' IP addresses when they visit this website. For details, read the <a class="contact-link" href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">GitHub Privacy Statement</a>.</p>
-    <p class="muted">The current Devils Physio page code does not add an analytics service, advertising pixel, social-media embed or behavioural advertising tool.</p>
+    <p class="muted">The current Devils Physio page code does not add an analytics service, advertising pixel or behavioural advertising tool. The Exercise Video Library loads an embedded YouTube player only after you choose a video. When the player loads or you watch or interact with a video, YouTube may receive technical information such as your IP address, browser and device details, and information about the video interaction. YouTube handles that information under its own privacy terms. The player uses YouTube's privacy-enhanced youtube-nocookie.com domain, but this does not mean that no information is processed. See the <a class="contact-link" href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Privacy Policy</a> for details.</p>
   </article>
   <article class="card">
     <h3>Email and message handling</h3>
@@ -594,7 +595,7 @@ h3{font-size:18px;margin:8px 0}
 <section id="terms" class="section policy-section">
   <div class="eyebrow">WEBSITE TERMS</div>
   <h2>Terms &amp; Conditions</h2>
-  <p class="muted"><strong>Last updated: 29 November 2026</strong></p>
+  <p class="muted"><strong>Last updated: 1 December 2026</strong></p>
   <p class="muted">By accessing or using Devils Physio, you agree to use this website lawfully and for general educational purposes. If you do not agree with these terms, please do not use the website.</p>
   <article class="card">
     <h3>Educational information only — not medical advice</h3>
@@ -764,6 +765,7 @@ document.getElementById('contactForm').addEventListener('submit',event=>{
 const videoChoices=[...document.querySelectorAll('.video-choice[data-video-id]')];
 const videoScreen=document.getElementById('videoPlayerScreen');
 const videoNowPlaying=document.getElementById('videoNowPlaying');
+const videoOpenLink=document.getElementById('videoOpenLink');
 videoChoices.forEach(choice=>choice.addEventListener('click',()=>{
  const id=choice.dataset.videoId;
  const title=choice.dataset.videoTitle;
@@ -778,6 +780,7 @@ videoChoices.forEach(choice=>choice.addEventListener('click',()=>{
  frame.allowFullscreen=true;
  videoScreen.replaceChildren(frame);
  videoNowPlaying.textContent='Now playing: '+title+' · '+publisher;
+ if(videoOpenLink){videoOpenLink.href='https://www.youtube.com/watch?v='+encodeURIComponent(id);videoOpenLink.textContent='open this video on YouTube';}
  videoChoices.forEach(item=>item.setAttribute('aria-pressed',String(item===choice)));
 }));
 renderExercises('');syncActiveNav();
