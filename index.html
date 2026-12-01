@@ -599,6 +599,7 @@ function renderExercises(query){
  container.innerHTML=results.map(item=>'<article class="card exercise-card"><span class="body">'+item[0]+'</span><h3>'+item[1]+'</h3><p>'+item[2]+'</p><small>General education only. Check suitability with your healthcare professional when needed.</small></article>').join('')||'<p class="muted">No matching result. Try a different body area or word.</p>';
  const count=document.getElementById('exerciseCount');
  if(count)count.textContent=results.length+' of '+data.length+' body-area entries shown.';
+ syncActiveNav();
 }
 function searchHome(){
  const homeInput=document.getElementById('homeSearch');
